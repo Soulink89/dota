@@ -256,6 +256,24 @@ const TX = {
     testIntro: "Il test parte da un livello e sale finché gli esercizi diventano difficili. Da dove partiamo?", testStart: "Inizia il test",
     testRes: "Livello consigliato", testGo: "Inizia da qui", pr_skill: "Abilità", pr_count: "Numero di schede", pr_go: "Stampa", pr_name: "Nome", pr_date: "Data", pr_time: "Tempo", pr_key: "Soluzioni",
     tipKeys: "Invio = prossimo esercizio", installed: "Salvato", saved: "Dati importati", badFile: "File non valido", min: "min",
+    welcome: "Benvenuto in Passo Passo! Esercizi di matematica ogni giorno, un passo alla volta.",
+    wizTitle1: "Come ti chiami?", wizSub1: "Scegli anche il tuo personaggio", needName: "Scrivi il tuo nome",
+    wizTitle2: "Da dove iniziamo?", wizSub2: "Scegli il livello adatto: si può sempre cambiare nelle impostazioni.",
+    wizTest: "Non lo so: faccio il test", wizTestSub: "Pochi esercizi per trovare il livello giusto",
+    wizTitle3: "Quanto vuoi che sia impegnativo?", wizSub3: "La difficoltà decide quanti esercizi, quanto tempo e quanta precisione servono.",
+    back: "Indietro", nextS: "Avanti", letsGo: "Iniziamo!",
+    d_easy: "Tranquilla", d_easyD: "Schede brevi e niente cronometro: per iniziare con calma",
+    d_normal: "Normale", d_normalD: "Il ritmo giusto per esercitarsi ogni giorno",
+    d_hard: "Kumon vero", d_hardD: "Schede lunghe, tempo standard e tutto giusto: per campioni",
+    d_custom: "Personalizzata", d_customD: "Scegli tu ogni regola",
+    u_ex: "esercizi", u_time: "tempo std.", u_sheets: "schede per avanzare",
+    f_size: "Esercizi per scheda", f_mastery: "Schede per avanzare", f_acc: "Precisione minima", f_tmul: "Limite di tempo", noLimit: "Senza limite",
+    f_goal: "Schede al giorno", f_timer: "Mostra il cronometro", f_hints: "Mostra la soluzione dopo 2 errori",
+    s_profile: "Profilo", s_level: "Livello", s_diff: "Difficoltà", s_look: "Aspetto", s_data: "Dati",
+    levelHelp: "Scegli un livello e l'abilità da cui ripartire.", setLevel: "Imposta", levelSet: "Livello impostato",
+    theme: "Tema", th_auto: "Automatico", th_light: "Chiaro", th_dark: "Scuro", textSize: "Testo", ts_n: "Normale", ts_b: "Grande",
+    lang: "Lingua", sound: "Suoni", on: "Sì", off: "No", hint: "Soluzione",
+    cheer: ["Pronto per la scheda di oggi?", "Un passo alla volta si arriva lontano!", "Ogni giorno un po': è questo il segreto.", "Oggi battiamo il tempo?", "Concentrazione e matita pronta! ✏️", "Gli errori servono a imparare."],
     passRule: "Supera la scheda con almeno il 90% al primo colpo entro 1,5× il tempo standard.",
   },
   zh: {
@@ -274,6 +292,24 @@ const TX = {
     testIntro: "测试从一个级别开始，一直往上，直到题目变难。从哪里开始？", testStart: "开始测试",
     testRes: "建议级别", testGo: "从这里开始", pr_skill: "内容", pr_count: "张数", pr_go: "打印", pr_name: "姓名", pr_date: "日期", pr_time: "用时", pr_key: "答案",
     tipKeys: "回车 = 下一题", installed: "已保存", saved: "数据已导入", badFile: "文件无效", min: "分钟",
+    welcome: "欢迎来到每日一步！每天做一点数学，一步一步进步。",
+    wizTitle1: "你叫什么名字？", wizSub1: "再选一个你喜欢的角色", needName: "请写上名字",
+    wizTitle2: "从哪里开始？", wizSub2: "选一个合适的级别，以后可以在设置里修改。",
+    wizTest: "不确定：先做测试", wizTestSub: "做几道题，找到合适的级别",
+    wizTitle3: "想要多难？", wizSub3: "难度决定题数、时间和正确率要求。",
+    back: "返回", nextS: "下一步", letsGo: "开始吧！",
+    d_easy: "轻松", d_easyD: "题少、不计时，慢慢开始",
+    d_normal: "普通", d_normalD: "适合每天练习的节奏",
+    d_hard: "真·公文式", d_hardD: "题多、标准时间、全对才过：给小学霸",
+    d_custom: "自定义", d_customD: "每条规则自己定",
+    u_ex: "题", u_time: "标准时间", u_sheets: "张升级",
+    f_size: "每张题数", f_mastery: "几张升级", f_acc: "最低正确率", f_tmul: "时间限制", noLimit: "不限时",
+    f_goal: "每天几张", f_timer: "显示计时器", f_hints: "错两次后显示答案",
+    s_profile: "档案", s_level: "级别", s_diff: "难度", s_look: "外观", s_data: "数据",
+    levelHelp: "选择级别和要开始的内容。", setLevel: "设定", levelSet: "级别已设定",
+    theme: "主题", th_auto: "自动", th_light: "浅色", th_dark: "深色", textSize: "字号", ts_n: "普通", ts_b: "大",
+    lang: "语言", sound: "声音", on: "开", off: "关", hint: "答案",
+    cheer: ["准备好今天的练习了吗？", "一步一步，就能走得很远！", "每天一点点，这就是秘诀。", "今天能不能打破纪录？", "集中精神，拿好铅笔！✏️", "错误是学习的好机会。"],
     passRule: "第一次正确率达到90%以上、用时不超过标准时间的1.5倍，这张就算通过。",
   },
 };
@@ -290,10 +326,34 @@ const t = k => TX[S.lang][k] ?? TX.it[k];
 const P = () => S.profiles.find(p => p.id === S.active);
 const skName = s => (S.lang === "zh" ? s.zh : s.it);
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-function newProfile(name, avatar) {
-  const p = { id: Date.now().toString(36), name, avatar, maxIdx: 0, cur: SKILLS[0].id, skills: {}, history: [], days: {}, goal: 2, size: 10, mastery: 3, unlockAll: false };
+/* difficoltà: esercizi per scheda, schede per avanzare, precisione minima, tempo (× standard, 0 = senza limite), obiettivo */
+const DIFF = {
+  easy: { ico: "🐢", size: 5, mastery: 2, acc: .8, tmul: 0, goal: 1, hints: true },
+  normal: { ico: "🦊", size: 10, mastery: 3, acc: .9, tmul: 1.5, goal: 2, hints: true },
+  hard: { ico: "🦁", size: 20, mastery: 5, acc: 1, tmul: 1, goal: 3, hints: false },
+};
+const PDEF = { goal: 2, size: 10, mastery: 3, acc: .9, tmul: 1.5, timer: true, hints: true, diff: "normal", unlockAll: false };
+S.profiles = S.profiles.map(p => Object.assign({}, PDEF, p));
+S.theme = S.theme || "auto"; S.big = !!S.big;
+function applyDiff(p, key) { p.diff = key; if (DIFF[key]) { const { ico, ...d } = DIFF[key]; Object.assign(p, d); } }
+function detectDiff(p) { for (const k in DIFF) { const d = DIFF[k]; if (["size", "mastery", "acc", "tmul", "goal", "hints"].every(f => d[f] === p[f])) return k; } return "custom"; }
+function newProfile(name, avatar, opts = {}) {
+  const p = Object.assign({ id: Date.now().toString(36), name, avatar, maxIdx: 0, cur: SKILLS[0].id, skills: {}, history: [], days: {} }, PDEF);
+  applyDiff(p, opts.diff || "normal");
+  if (opts.diff === "custom" && opts.custom) Object.assign(p, opts.custom, { diff: "custom" });
+  if (opts.start) { p.maxIdx = opts.start; p.cur = SKILLS[opts.start].id; }
   S.profiles.push(p); S.active = p.id; save(); return p;
 }
+function passRule(p) {
+  const a = Math.round(p.acc * 100);
+  return S.lang === "zh"
+    ? `第一次正确率达到${a}%${p.tmul ? `、用时不超过标准时间的${p.tmul}倍` : ""}，这张就算通过；通过${p.mastery}张就升级。`
+    : `Scheda superata con almeno il ${a}% al primo colpo${p.tmul ? ` entro ${String(p.tmul).replace(".", ",")}× il tempo standard` : ""}. Ne servono ${p.mastery} per avanzare.`;
+}
+/* colori dei livelli */
+const LC = ["#ff8fab", "#ff9f5a", "#ffc23d", "#9ad94a", "#3cc98a", "#2bb3a3", "#36a9e1", "#4a6cf7", "#7a5cf0", "#a855f7", "#d946ef", "#ec4899", "#f43f5e", "#e0662b"];
+const lcol = id => LC[LEVELS.findIndex(L => L.id === id)] || "#4a6cf7";
+const badge = (id, cls = "") => `<span class="lvbadge ${cls}" style="--c:${lcol(id)}">${id}</span>`;
 function streak(p) {
   let n = 0; const d = new Date();
   if (!p.days[dayKey(d)]) d.setDate(d.getDate() - 1);
@@ -332,6 +392,10 @@ function header() {
   $("#appName").textContent = t("app");
   document.title = t("app") + (S.lang === "zh" ? " · 数学练习" : " · Esercizi di matematica");
   document.documentElement.lang = S.lang === "zh" ? "zh-CN" : "it";
+  const dark = S.theme === "dark" || (S.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.classList.toggle("big", S.big);
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#1d1b22" : "#f08a24";
   $("#langBtn").textContent = S.lang === "zh" ? "中" : "IT";
   $("#soundBtn").textContent = S.sound ? "🔊" : "🔇";
   $("#profBtn").innerHTML = p ? `${p.avatar} ${esc(p.name)}` : "👤";
@@ -348,22 +412,100 @@ function leaveSheetOk() {
 }
 function stopTimer() { clearInterval(timerId); timerId = null; }
 
-/* ───────────── profili ───────────── */
-const AV = ["🦊", "🐼", "🐯", "🐸", "🦄", "🐧", "🐨", "🦁", "🐰", "🐙", "🐲", "🚀"];
+/* ───────────── profili e configurazione iniziale ───────────── */
+const AV = ["🦊", "🐼", "🐯", "🐸", "🦄", "🐧", "🐨", "🦁", "🐰", "🐙", "🐲", "🚀", "🐳", "🦉", "🐝", "🤖"];
 function profiles() {
   stopTimer(); sheet = null; hideKeypad(); rerender = profiles; header();
-  let av = AV[S.profiles.length % AV.length];
+  if (!S.profiles.length) { wiz = null; return wizard(1); }
   app.innerHTML = `
-  <section class="card center">
+  <section class="card center pop-in">
     <h1>${t("who")}</h1>
-    <div class="profs">${S.profiles.map(p => `<button class="prof" data-id="${p.id}"><span class="av">${p.avatar}</span><b>${esc(p.name)}</b><small>${t("level")} ${SK[p.cur].lv}</small></button>`).join("")}</div>
-    <h2>${t("newProfile")}</h2>
-    <div class="avs">${AV.map(a => `<button class="avb${a === av ? " sel" : ""}" data-a="${a}">${a}</button>`).join("")}</div>
-    <form id="np" class="row"><input id="npn" maxlength="16" placeholder="${t("name")}" required autocomplete="off"><button class="btn">${t("create")}</button></form>
+    <div class="profs">${S.profiles.map(p => `<button class="prof" data-id="${p.id}" style="--c:${lcol(SK[p.cur].lv)}"><span class="av">${p.avatar}</span><b>${esc(p.name)}</b>${badge(SK[p.cur].lv, "sm")}</button>`).join("")}
+      <button class="prof add" id="addP"><span class="av">＋</span><b>${t("newProfile")}</b></button></div>
   </section>`;
-  app.querySelectorAll(".prof").forEach(b => b.onclick = () => { S.active = b.dataset.id; save(); home(); });
-  app.querySelectorAll(".avb").forEach(b => b.onclick = () => { av = b.dataset.a; app.querySelectorAll(".avb").forEach(x => x.classList.toggle("sel", x === b)); });
-  $("#np").onsubmit = e => { e.preventDefault(); const n = $("#npn").value.trim(); if (n) { newProfile(n, av); home(); } };
+  app.querySelectorAll(".prof[data-id]").forEach(b => b.onclick = () => { S.active = b.dataset.id; save(); home(); });
+  $("#addP").onclick = () => { wiz = null; wizard(1); };
+}
+
+/* pulsanti a segmenti riutilizzabili */
+const parseV = v => (v === "true" ? true : v === "false" ? false : isNaN(+v) ? v : +v);
+const seg = (f, label, opts, cur) => `<div class="setrow"><span>${label}</span><div class="seg" data-f="${f}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" class="${v === cur ? "on" : ""}">${l}</button>`).join("")}</div></div>`;
+function bindSeg(root, obj, cb) {
+  root.querySelectorAll(".seg").forEach(g => g.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    g.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    obj[g.dataset.f] = parseV(b.dataset.v); beep("tap"); cb && cb(g.dataset.f);
+  }));
+}
+const FIELDS = () => [
+  ["size", t("f_size"), [5, 10, 15, 20].map(v => [v, v])],
+  ["tmul", t("f_tmul"), [[0, t("noLimit")], [2, "2×"], [1.5, S.lang === "zh" ? "1.5×" : "1,5×"], [1, "1×"]]],
+  ["acc", t("f_acc"), [[.7, "70%"], [.8, "80%"], [.9, "90%"], [1, "100%"]]],
+  ["mastery", t("f_mastery"), [1, 2, 3, 4, 5].map(v => [v, v])],
+  ["goal", t("f_goal"), [1, 2, 3, 4, 5].map(v => [v, v])],
+  ["hints", t("f_hints"), [[true, t("on")], [false, t("off")]]],
+  ["timer", t("f_timer"), [[true, t("on")], [false, t("off")]]],
+];
+const customHTML = o => `<div class="custom">${FIELDS().map(([f, l, opts]) => seg(f, l, opts, o[f])).join("")}</div>`;
+function specs(d) {
+  return `<ul class="specs"><li>📝 ${d.size} ${t("u_ex")}</li><li>⏱️ ${d.tmul ? `${String(d.tmul).replace(".", S.lang === "zh" ? "." : ",")}× ${t("u_time")}` : t("noLimit")}</li><li>🎯 ${Math.round(d.acc * 100)}%</li><li>🏅 ${d.mastery} ${t("u_sheets")}</li></ul>`;
+}
+const diffCards = sel => `<div class="diffs">${["easy", "normal", "hard", "custom"].map(k => { const d = DIFF[k]; return `<button type="button" class="diffc ${sel === k ? "sel" : ""}" data-d="${k}"><span class="dico">${d ? d.ico : "🎛️"}</span><b>${t("d_" + k)}</b><small>${t("d_" + k + "D")}</small>${d ? specs(d) : ""}</button>`; }).join("")}</div>`;
+
+let wiz = null;
+function wizard(step) {
+  stopTimer(); sheet = null; hideKeypad(); header();
+  wiz = wiz || { name: "", avatar: AV[S.profiles.length % AV.length], start: 0, test: false, diff: "normal", custom: Object.assign({}, PDEF, (({ ico, ...d }) => d)(DIFF.normal)) };
+  rerender = () => wizard(step);
+  let body = "";
+  if (step === 1) body = `
+    ${S.profiles.length ? "" : `<div class="welcome">✏️ ${t("welcome")}</div>`}
+    <h1>${t("wizTitle1")}</h1><p class="muted">${t("wizSub1")}</p>
+    <div class="avbig" id="avBig">${wiz.avatar}</div>
+    <div class="avs">${AV.map(a => `<button type="button" class="avb${a === wiz.avatar ? " sel" : ""}" data-a="${a}">${a}</button>`).join("")}</div>
+    <input id="wName" class="bigin" maxlength="16" placeholder="${t("name")}" value="${esc(wiz.name)}" autocomplete="off">`;
+  if (step === 2) body = `
+    <h1>${t("wizTitle2")}</h1><p class="muted">${t("wizSub2")}</p>
+    <div class="startgrid">
+      <button type="button" class="startc test${wiz.test ? " sel" : ""}" data-test="1"><span class="tico">🧭</span><b>${t("wizTest")}</b><small>${t("wizTestSub")}</small></button>
+      ${LEVELS.map((L, i) => { const s = SK[L.sk[0][0]], ex = s.gen(); return `<button type="button" class="startc${!wiz.test && wiz.start === s.idx ? " sel" : ""}" data-i="${s.idx}" style="--c:${LC[i]}"><span class="sct">${badge(L.id)}<span class="age">${t("age")} ${L.age}</span></span><b>${esc(skName(s))}</b><span class="ex">${problemHTML(ex, 0, true)}</span></button>`; }).join("")}
+    </div>`;
+  if (step === 3) body = `
+    <h1>${t("wizTitle3")}</h1><p class="muted">${t("wizSub3")}</p>
+    ${diffCards(wiz.diff)}
+    <div id="cust" ${wiz.diff === "custom" ? "" : "hidden"}>${customHTML(wiz.custom)}</div>`;
+  app.innerHTML = `<section class="card wiz pop-in">
+    <div class="steps">${[1, 2, 3].map(i => `<i class="${i < step ? "done" : i === step ? "on" : ""}"></i>`).join("")}</div>
+    ${body}
+    <div class="wfoot">${step > 1 ? `<button class="btn ghost" id="wBack">← ${t("back")}</button>` : S.profiles.length ? `<button class="btn ghost" id="wCancel">✕</button>` : "<span></span>"}
+    <button class="btn big" id="wNext">${step < 3 ? t("nextS") + " →" : "🚀 " + t("letsGo")}</button></div></section>`;
+  if (step === 1) {
+    const nm = $("#wName");
+    nm.oninput = () => { wiz.name = nm.value; };
+    nm.onkeydown = e => { if (e.key === "Enter") $("#wNext").click(); };
+    app.querySelectorAll(".avb").forEach(b => b.onclick = () => { wiz.avatar = b.dataset.a; $("#avBig").textContent = wiz.avatar; app.querySelectorAll(".avb").forEach(x => x.classList.toggle("sel", x === b)); beep("tap"); });
+    if (!TOUCH) nm.focus();
+  }
+  if (step === 2) app.querySelectorAll(".startc").forEach(b => b.onclick = () => {
+    wiz.test = !!b.dataset.test; if (!wiz.test) wiz.start = +b.dataset.i;
+    app.querySelectorAll(".startc").forEach(x => x.classList.toggle("sel", x === b)); beep("tap");
+  });
+  if (step === 3) {
+    app.querySelectorAll(".diffc").forEach(b => b.onclick = () => {
+      wiz.diff = b.dataset.d; app.querySelectorAll(".diffc").forEach(x => x.classList.toggle("sel", x === b));
+      $("#cust").hidden = wiz.diff !== "custom"; beep("tap");
+    });
+    bindSeg($("#cust"), wiz.custom);
+  }
+  if ($("#wBack")) $("#wBack").onclick = () => wizard(step - 1);
+  if ($("#wCancel")) $("#wCancel").onclick = () => { wiz = null; profiles(); };
+  $("#wNext").onclick = () => {
+    if (step === 1 && !wiz.name.trim()) { toast(t("needName")); $("#wName").focus(); return; }
+    if (step < 3) return wizard(step + 1);
+    newProfile(wiz.name.trim(), wiz.avatar, { start: wiz.test ? 0 : wiz.start, diff: wiz.diff, custom: wiz.custom });
+    const test = wiz.test; wiz = null; beep("win"); confetti(60);
+    test ? testIntro() : home();
+  };
 }
 
 /* ───────────── home ───────────── */
@@ -375,45 +517,53 @@ function dots(n, max) { let s = ""; for (let i = 0; i < max; i++) s += `<i class
 function home() {
   stopTimer(); sheet = null; hideKeypad(); rerender = home; header();
   const p = P(); if (!p) return profiles();
-  const cur = SK[p.cur], st = p.skills[cur.id] || { passes: 0 }, td = p.days[dayKey()] || 0, L = LEVELS[cur.li];
+  const cur = SK[p.cur], st = p.skills[cur.id] || { passes: 0 }, td = p.days[dayKey()] || 0;
+  const done = Math.min(st.passes, p.mastery), r = 46, c = 2 * Math.PI * r;
+  const dk = detectDiff(p);
   app.innerHTML = `
-  <section class="hero card">
-    <div class="hi">
-      <div class="lvbadge">${cur.lv}</div>
-      <div>
-        <small>${t("hello")} ${esc(p.name)} ${p.avatar}</small>
-        <h1>${esc(skName(cur))}</h1>
-        <div class="muted">${t("level")} ${cur.lv} · ${dots(Math.min(st.passes, p.mastery), p.mastery)} ${Math.min(st.passes, p.mastery)}/${p.mastery} ${t("passes")}</div>
-      </div>
+  <section class="hero pop-in" style="--c:${lcol(cur.lv)}">
+    <div class="hero-top"><span class="mascot">${p.avatar}</span><span class="bubble">${pick(t("cheer"))}</span></div>
+    <div class="hero-main">
+      <div class="bring"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="${r}" class="hb"/><circle cx="52" cy="52" r="${r}" class="hf" stroke-dasharray="${c * done / p.mastery} ${c}" transform="rotate(-90 52 52)"/></svg><b>${cur.lv}</b></div>
+      <div class="hero-txt"><small>${t("level")} ${cur.lv} · ${cur.id}</small><h1>${esc(skName(cur))}</h1><div>${dots(done, p.mastery)} <span>${done}/${p.mastery} ${t("passes")}</span></div></div>
     </div>
-    <button class="btn big" id="go">▶ ${td ? t("cont") : t("start")}</button>
+    <button class="btn big white" id="go">▶ ${td ? t("cont") : t("start")}</button>
   </section>
+  <div class="lvtrack">${LEVELS.map((L, i) => `<span class="${i < cur.li ? "done" : i === cur.li ? "now" : ""}" style="--c:${LC[i]}" title="${L.id}">${L.id}</span>`).join("")}</div>
   <section class="grid3">
     <div class="card stat">${ring(td, p.goal)}<div>${t("goal")}</div></div>
     <div class="card stat"><div class="bignum">🔥 ${streak(p)}</div><div>${t("streak")}</div></div>
     <div class="card stat"><div class="bignum">📄 ${p.history.length}</div><div>${t("sheets")}</div></div>
   </section>
+  <button class="diffchip" id="bDiff">${DIFF[dk] ? DIFF[dk].ico : "🎛️"} ${t("s_diff")}: <b>${t("d_" + dk)}</b> · <span>${passRule(p)}</span></button>
   <section class="tools">
-    <button class="tool" id="bMap">🗺️<span>${t("map")}</span></button>
-    <button class="tool" id="bStats">📊<span>${t("stats")}</span></button>
-    <button class="tool" id="bTest">🧭<span>${t("test")}</span></button>
-    <button class="tool" id="bPrint">🖨️<span>${t("print")}</span></button>
-    <button class="tool" id="bSet">⚙️<span>${t("settings")}</span></button>
-  </section>
-  <p class="muted center small">${t("passRule")}</p>`;
+    <button class="tool" id="bMap"><i>🗺️</i><span>${t("map")}</span></button>
+    <button class="tool" id="bStats"><i>📊</i><span>${t("stats")}</span></button>
+    <button class="tool" id="bTest"><i>🧭</i><span>${t("test")}</span></button>
+    <button class="tool" id="bPrint"><i>🖨️</i><span>${t("print")}</span></button>
+    <button class="tool" id="bSet"><i>⚙️</i><span>${t("settings")}</span></button>
+  </section>`;
   $("#go").onclick = () => startSheet(cur.id);
-  $("#bMap").onclick = map; $("#bStats").onclick = stats; $("#bTest").onclick = testIntro; $("#bPrint").onclick = printForm; $("#bSet").onclick = settings;
+  $("#bMap").onclick = map; $("#bStats").onclick = stats; $("#bTest").onclick = testIntro; $("#bPrint").onclick = printForm; $("#bSet").onclick = () => settings("diff");
+  $("#bDiff").onclick = () => settings("diff");
 }
 
-/* ───────────── mappa ───────────── */
+/* ───────────── mappa a percorso ───────────── */
 function map() {
   rerender = map; header();
   const p = P();
-  app.innerHTML = `<section class="card"><h1>🗺️ ${t("map")}</h1>${LEVELS.map(L => `
-    <details class="lv" ${L.id === SK[p.cur].lv ? "open" : ""}><summary><span class="lvbadge sm">${L.id}</span> <span class="muted">${t("age")} ${L.age}</span> ${L.sk.every(s => (p.skills[s[0]] || {}).passes >= p.mastery) ? "👑" : ""}</summary>
-    <div class="sks">${L.sk.map(a => { const s = SK[a[0]], st = p.skills[s.id] || { passes: 0 }, ok = unlocked(p, s);
-      return `<button class="sk${ok ? "" : " lock"}${s.id === p.cur ? " cur" : ""}" data-id="${s.id}" ${ok ? "" : "disabled"}><span>${s.id}</span><b>${esc(skName(s))}</b>${ok ? (st.passes >= p.mastery ? "⭐" : dots(Math.min(st.passes, p.mastery), p.mastery)) : "🔒"}</button>`; }).join("")}</div></details>`).join("")}</section>`;
-  app.querySelectorAll(".sk:not(.lock)").forEach(b => b.onclick = () => { p.cur = b.dataset.id; save(); startSheet(p.cur); });
+  app.innerHTML = `<section class="card pop-in"><h1>🗺️ ${t("map")}</h1>${LEVELS.map((L, li) => {
+    const all = L.sk.every(s => (p.skills[s[0]] || {}).passes >= p.mastery);
+    return `<div class="lvsec" style="--c:${LC[li]}"><div class="lvhead">${badge(L.id)}<div><b>${t("level")} ${L.id}</b><small>${t("age")} ${L.age}</small></div>${all ? "<span class='crown'>👑</span>" : ""}</div>
+    <div class="path">${L.sk.map((a, j) => {
+      const s = SK[a[0]], st = p.skills[s.id] || { passes: 0 }, ok = unlocked(p, s), m = st.passes >= p.mastery, isCur = s.id === p.cur;
+      return `<button class="node${ok ? "" : " lock"}${m ? " done" : ""}${isCur ? " cur" : ""}" data-id="${s.id}" ${ok ? "" : "disabled"} style="--x:${[0, 1, 0, -1][j % 4]}">
+        <span class="nc">${!ok ? "🔒" : m ? "★" : j + 1}${isCur ? `<span class="me">${p.avatar}</span>` : ""}</span>
+        <span class="nl"><b>${esc(skName(s))}</b>${ok ? dots(Math.min(st.passes, p.mastery), p.mastery) : ""}</span></button>`;
+    }).join("")}</div></div>`;
+  }).join("")}</section>`;
+  app.querySelectorAll(".node:not(.lock)").forEach(b => b.onclick = () => { p.cur = b.dataset.id; save(); startSheet(p.cur); });
+  const c = app.querySelector(".node.cur"); if (c) c.scrollIntoView({ block: "center" });
 }
 
 /* ───────────── scheda ───────────── */
@@ -441,15 +591,15 @@ function startSheet(id, opts = {}) {
   stopTimer(); hideKeypad();
   const p = P(), s = SK[id];
   const n = opts.problems ? opts.problems.length : p.size;
-  sheet = { id, s, probs: opts.problems || makeProblems(s, n), t0: Date.now(), firstWrong: null, round: 0, done: false, started: true, test: opts.test || null };
+  sheet = { id, s, probs: opts.problems || makeProblems(s, n), t0: Date.now(), firstWrong: null, round: 0, done: false, started: true, test: opts.test || null, wc: [] };
   rerender = () => {}; header();
-  const sct = opts.test ? 0 : s.sct * n;
+  const sct = opts.test ? 0 : s.sct * n, lim = sct * (p.tmul || 0);
   app.innerHTML = `
-  <section class="sheet card">
+  <section class="sheet card" style="--c:${lcol(s.lv)}">
     <div class="shead">
-      <div><span class="lvbadge sm">${opts.test ? "🧭" : s.lv}</span> <b>${opts.test ? t("test") + " · " + t("level") + " " + s.lv : esc(skName(s))}</b>
+      <div class="stitle">${opts.test ? `<span class="lvbadge sm">🧭</span>` : badge(s.lv, "sm")} <b>${opts.test ? t("test") + " · " + t("level") + " " + s.lv : esc(skName(s))}</b>
       <div class="muted small">${t("ins")[s.ins]}</div></div>
-      <div class="timer"><span id="tm">0:00</span>${sct ? `<small>${t("target")} ${fmtT(sct)}</small>` : ""}</div>
+      <div class="timer${p.timer ? "" : " hide"}"><span id="tm">0:00</span>${lim ? `<small>${t("target")} ${fmtT(lim)}</small>` : ""}</div>
     </div>
     <div class="bar"><i id="pbar"></i></div>
     <div id="msg" class="msg" hidden></div>
@@ -457,7 +607,7 @@ function startSheet(id, opts = {}) {
     <div class="sfoot"><button class="btn ghost" id="quit">✕</button><span class="muted small">${TOUCH ? "" : t("tipKeys")}</span><button class="btn big" id="sub">${t("submit")} ✓</button></div>
   </section>`;
   const tm = $("#tm");
-  timerId = setInterval(() => { const el = (Date.now() - sheet.t0) / 1000; tm.textContent = fmtT(el); tm.parentNode.classList.toggle("late", !!sct && el > sct); }, 500);
+  timerId = setInterval(() => { const el = (Date.now() - sheet.t0) / 1000; tm.textContent = fmtT(el); tm.parentNode.classList.toggle("late", !!lim && el > lim); }, 500);
   const inputs = [...app.querySelectorAll(".ans")];
   sheet.inputs = inputs;
   inputs.forEach(inp => {
@@ -500,6 +650,8 @@ function submit() {
     const li = app.querySelector(`.pb[data-i="${i}"]`);
     li.classList.toggle("good", ok); li.classList.toggle("bad", !ok);
     li.querySelector(".mk").textContent = ok ? "✓" : "✗";
+    li.classList.remove("pop", "shake"); void li.offsetWidth; li.classList.add(ok ? "pop" : "shake");
+    if (!ok) { sh.wc[i] = (sh.wc[i] || 0) + 1; if (!sh.test && P().hints && sh.wc[i] >= 2 && !li.querySelector(".hint")) li.querySelector(".qq").insertAdjacentHTML("beforeend", `<div class="hint">💡 ${t("hint")}: <b>${pr.a.map(show).join(" ; ")}</b></div>`); }
     ins.forEach((x, k) => { x.disabled = ok; x.classList.toggle("wrong", !ok && r[k] !== "ok"); });
     if (!ok) wrong++;
   });
@@ -516,12 +668,16 @@ function submit() {
   }
   finishSheet();
 }
-function stars(acc, time, sct) { return acc >= 1 && time <= sct ? 3 : acc >= .9 && time <= sct * 1.5 ? 2 : 1; }
+function stars(p, acc, time, sct) {
+  const inT = m => !p.tmul || time <= sct * m;
+  if (acc >= 1 && inT(Math.min(1, p.tmul || 1))) return 3;
+  return acc >= p.acc && inT(p.tmul) ? 2 : 1;
+}
 function finishSheet() {
   const sh = sheet, p = P(), s = sh.s, n = sh.probs.length;
   sh.done = true; stopTimer(); hideKeypad();
   const time = sh.firstTime, total = (Date.now() - sh.t0) / 1000, sct = s.sct * n;
-  const acc = (n - sh.firstWrong) / n, st = stars(acc, time, sct), pass = st >= 2;
+  const acc = (n - sh.firstWrong) / n, st = stars(p, acc, time, sct), pass = st >= 2;
   const rec = p.skills[s.id] || (p.skills[s.id] = { passes: 0, sheets: 0, best: 0 });
   rec.sheets++; if (pass) rec.passes++; rec.best = Math.max(rec.best, st);
   p.history.push({ t: Date.now(), s: s.id, n, w: sh.firstWrong, time: Math.round(time), st });
@@ -536,12 +692,13 @@ function finishSheet() {
   if (pass) confetti(mastered ? 120 : 50);
   const td = p.days[dayKey()];
   app.innerHTML = `
-  <section class="card center result">
+  <section class="card center result pop-in">
+    <div class="medal">${pass ? (mastered ? "🏆" : "🎉") : "💪"}</div>
     <div class="stars">${"★".repeat(st)}<span>${"★".repeat(3 - st)}</span></div>
     <h1>${mastered ? t("mastered") : pass ? t("passed") : t("notPassed")}</h1>
     <div class="grid3">
       <div class="stat"><div class="bignum">${Math.round(acc * 100)}%</div><div>${t("score")} ${t("firstTry")}</div></div>
-      <div class="stat"><div class="bignum ${time > sct ? "warn" : ""}">${fmtT(time)}</div><div>${t("time")} · ${t("target")} ${fmtT(sct)}</div></div>
+      <div class="stat"><div class="bignum ${p.tmul && time > sct * p.tmul ? "warn" : ""}">${fmtT(time)}</div><div>${t("time")}${p.tmul ? ` · ${t("target")} ${fmtT(sct * p.tmul)}` : ""}</div></div>
       <div class="stat">${ring(td, p.goal)}<div>${t("goal")}</div></div>
     </div>
     ${mastered ? `<p class="next">➡️ ${t("level")} ${SK[p.cur].lv} · <b>${esc(skName(SK[p.cur]))}</b></p>` : `<p class="muted">${dots(Math.min(rec.passes, p.mastery), p.mastery)} ${Math.min(rec.passes, p.mastery)}/${p.mastery} ${t("passes")}</p>`}
@@ -582,7 +739,7 @@ let testState = null;
 function testIntro() {
   stopTimer(); sheet = null; hideKeypad(); rerender = testIntro; header();
   app.innerHTML = `<section class="card"><h1>🧭 ${t("test")}</h1><p>${t("testIntro")}</p>
-  <div class="lvpick">${LEVELS.map((L, i) => `<button class="lvp" data-i="${i}"><span class="lvbadge sm">${L.id}</span><small>${t("age")} ${L.age}</small></button>`).join("")}</div></section>`;
+  <div class="lvpick">${LEVELS.map((L, i) => `<button class="lvp" data-i="${i}">${badge(L.id, "sm")}<small>${t("age")} ${L.age}</small></button>`).join("")}</div></section>`;
   app.querySelectorAll(".lvp").forEach(b => b.onclick = () => { testState = { li: +b.dataset.i, first: +b.dataset.i }; testLevel(); });
 }
 function testLevel() {
@@ -600,7 +757,7 @@ function finishTest() {
   }
   const L = LEVELS[testState.li], s = SK[L.sk[0][0]];
   sheet = null;
-  app.innerHTML = `<section class="card center result"><h2>${t("testRes")}</h2><div class="lvbadge xl">${L.id}</div>
+  app.innerHTML = `<section class="card center result"><h2>${t("testRes")}</h2>${badge(L.id, "xl")}
   <p><b>${esc(skName(s))}</b> · ${t("age")} ${L.age}</p><p class="muted">${t("level")} ${LEVELS[testState.li].id}: ${ok}/4</p>
   <div class="row c"><button class="btn ghost" id="tH">${t("home")}</button><button class="btn big" id="tGo">▶ ${t("testGo")}</button></div></section>`;
   beep("win");
@@ -623,24 +780,62 @@ function stats() {
   <div class="stat"><div class="bignum">🎯 ${tot ? Math.round(100 * right / tot) : 0}%</div><div>${t("accuracy")}</div></div>
   <div class="stat"><div class="bignum">🔥 ${streak(p)}</div><div>${t("streak")}</div></div></div>
   <h2>${t("last14")}</h2>${svg}
-  <h2>${t("history")}</h2>${H.length ? `<table class="hist">${H.slice(-40).reverse().map(x => `<tr><td>${new Date(x.t).toLocaleDateString(S.lang === "zh" ? "zh-CN" : "it-IT", { day: "numeric", month: "short" })}</td><td><span class="lvbadge sm">${SK[x.s] ? SK[x.s].lv : "?"}</span> ${SK[x.s] ? esc(skName(SK[x.s])) : x.s}</td><td>${x.n - x.w}/${x.n}</td><td>${fmtT(x.time)}</td><td class="st">${"★".repeat(x.st)}</td></tr>`).join("")}</table>` : `<p class="muted">${t("none")}</p>`}
+  <h2>${t("history")}</h2>${H.length ? `<table class="hist">${H.slice(-40).reverse().map(x => `<tr><td>${new Date(x.t).toLocaleDateString(S.lang === "zh" ? "zh-CN" : "it-IT", { day: "numeric", month: "short" })}</td><td>${SK[x.s] ? badge(SK[x.s].lv, "sm") : ""} ${SK[x.s] ? esc(skName(SK[x.s])) : x.s}</td><td>${x.n - x.w}/${x.n}</td><td>${fmtT(x.time)}</td><td class="st">${"★".repeat(x.st)}</td></tr>`).join("")}</table>` : `<p class="muted">${t("none")}</p>`}
   </section>`;
 }
 
 /* ───────────── impostazioni ───────────── */
-function settings() {
-  rerender = settings; header();
-  const p = P();
-  const sel = (id, vals, cur) => `<select id="${id}">${vals.map(v => `<option ${v === cur ? "selected" : ""}>${v}</option>`).join("")}</select>`;
-  app.innerHTML = `<section class="card"><h1>⚙️ ${t("settings")}</h1>
-  <label class="set"><span>${t("goalSheets")}</span>${sel("sGoal", [1, 2, 3, 4, 5], p.goal)}</label>
-  <label class="set"><span>${t("sheetSize")}</span>${sel("sSize", [5, 10, 15, 20], p.size)}</label>
-  <label class="set"><span>${t("mastery")}</span>${sel("sMas", [1, 2, 3, 4, 5], p.mastery)}</label>
-  <label class="set"><span>${t("unlockAll")}</span><input type="checkbox" id="sUn" ${p.unlockAll ? "checked" : ""}></label>
-  <div class="row"><button class="btn ghost" id="sExp">⬇️ ${t("exportD")}</button><label class="btn ghost">⬆️ ${t("importD")}<input type="file" id="sImp" accept="application/json" hidden></label></div>
-  <div class="row"><button class="btn danger" id="sDel">🗑️ ${t("delProf")}</button></div></section>`;
-  const upd = () => { p.goal = +$("#sGoal").value; p.size = +$("#sSize").value; p.mastery = +$("#sMas").value; p.unlockAll = $("#sUn").checked; save(); toast(t("installed")); };
-  ["#sGoal", "#sSize", "#sMas", "#sUn"].forEach(s => $(s).onchange = upd);
+function settings(focus) {
+  rerender = () => settings(); header();
+  const p = P(), cur = SK[p.cur];
+  let selLv = cur.li;
+  const lvSkills = li => LEVELS[li].sk.map(a => SK[a[0]]);
+  const sec = (id, ico, title, html) => `<section class="card sset" id="sec-${id}"><h2><span>${ico}</span>${title}</h2>${html}</section>`;
+  app.innerHTML = `<h1 class="ptitle">⚙️ ${t("settings")}</h1>
+  ${sec("profile", "👤", t("s_profile"), `
+    <div class="profedit"><div class="avbig sm" id="avBig">${p.avatar}</div><input id="pName" class="bigin" maxlength="16" value="${esc(p.name)}"></div>
+    <div class="avs">${AV.map(a => `<button type="button" class="avb${a === p.avatar ? " sel" : ""}" data-a="${a}">${a}</button>`).join("")}</div>`)}
+  ${sec("level", "🎯", t("s_level"), `
+    <p class="muted small">${t("levelHelp")}</p>
+    <div class="lvchips">${LEVELS.map((L, i) => `<button type="button" class="lvchip${i === selLv ? " on" : ""}" data-li="${i}" style="--c:${LC[i]}"><b>${L.id}</b><small>${L.age}</small></button>`).join("")}</div>
+    <div class="row"><select id="lvSk"></select><button class="btn" id="lvSet">✓ ${t("setLevel")}</button></div>
+    ${seg("unlockAll", t("unlockAll"), [[true, t("on")], [false, t("off")]], p.unlockAll)}`)}
+  ${sec("diff", "💪", t("s_diff"), `${diffCards(detectDiff(p))}<div id="cust">${customHTML(p)}</div><p class="muted small" id="rule">${passRule(p)}</p>`)}
+  ${sec("look", "🎨", t("s_look"), `
+    ${seg("theme", t("theme"), [["auto", t("th_auto")], ["light", "☀️ " + t("th_light")], ["dark", "🌙 " + t("th_dark")]], S.theme)}
+    ${seg("big", t("textSize"), [[false, t("ts_n")], [true, t("ts_b")]], S.big)}
+    ${seg("lang", t("lang"), [["it", "Italiano"], ["zh", "中文"]], S.lang)}
+    ${seg("sound", t("sound"), [[true, "🔊 " + t("on")], [false, "🔇 " + t("off")]], S.sound)}`)}
+  ${sec("data", "💾", t("s_data"), `
+    <div class="row"><button class="btn ghost" id="sExp">⬇️ ${t("exportD")}</button><label class="btn ghost">⬆️ ${t("importD")}<input type="file" id="sImp" accept="application/json" hidden></label>
+    <button class="btn danger" id="sDel">🗑️ ${t("delProf")}</button></div>`)}`;
+
+  /* profilo */
+  $("#pName").onchange = () => { const v = $("#pName").value.trim(); if (v) { p.name = v; save(); header(); toast(t("installed")); } };
+  app.querySelectorAll("#sec-profile .avb").forEach(b => b.onclick = () => { p.avatar = b.dataset.a; $("#avBig").textContent = p.avatar; app.querySelectorAll("#sec-profile .avb").forEach(x => x.classList.toggle("sel", x === b)); save(); header(); });
+  /* livello */
+  const fillSk = () => { $("#lvSk").innerHTML = lvSkills(selLv).map(s => `<option value="${s.id}" ${s.id === p.cur ? "selected" : ""}>${s.id} · ${esc(skName(s))}</option>`).join(""); };
+  fillSk();
+  app.querySelectorAll(".lvchip").forEach(b => b.onclick = () => { selLv = +b.dataset.li; app.querySelectorAll(".lvchip").forEach(x => x.classList.toggle("on", x === b)); fillSk(); beep("tap"); });
+  $("#lvSet").onclick = () => { const s = SK[$("#lvSk").value]; p.cur = s.id; p.maxIdx = Math.max(p.maxIdx, s.idx); save(); toast(`${t("levelSet")}: ${s.lv} · ${skName(s)}`); beep("ok"); };
+  bindSeg($("#sec-level"), p, save);
+  /* difficoltà */
+  const refreshDiff = () => {
+    const k = detectDiff(p); p.diff = k;
+    app.querySelectorAll(".diffc").forEach(x => x.classList.toggle("sel", x.dataset.d === k));
+    $("#rule").textContent = passRule(p); save();
+  };
+  app.querySelectorAll(".diffc").forEach(b => b.onclick = () => {
+    const k = b.dataset.d; beep("tap");
+    if (k !== "custom") { applyDiff(p, k); $("#cust").innerHTML = customHTML(p); bindSeg($("#cust"), p, refreshDiff); }
+    refreshDiff();
+    if (k === "custom") { app.querySelectorAll(".diffc").forEach(x => x.classList.toggle("sel", x === b)); $("#cust").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    toast(t("installed"));
+  });
+  bindSeg($("#cust"), p, refreshDiff);
+  /* aspetto */
+  bindSeg($("#sec-look"), S, f => { save(); header(); if (f === "lang") settings("look"); });
+  /* dati */
   $("#sExp").onclick = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }));
@@ -648,9 +843,10 @@ function settings() {
   };
   $("#sImp").onchange = e => {
     const f = e.target.files[0]; if (!f) return;
-    f.text().then(txt => { const d = JSON.parse(txt); if (!d.profiles) throw 0; S = d; save(); header(); toast(t("saved")); home(); }).catch(() => toast(t("badFile")));
+    f.text().then(txt => { const d = JSON.parse(txt); if (!d.profiles) throw 0; d.profiles = d.profiles.map(x => Object.assign({}, PDEF, x)); S = d; save(); header(); toast(t("saved")); home(); }).catch(() => toast(t("badFile")));
   };
   $("#sDel").onclick = () => { if (!confirm(t("confirmDel"))) return; S.profiles = S.profiles.filter(x => x !== p); S.active = S.profiles[0] ? S.profiles[0].id : null; save(); profiles(); };
+  if (focus) { const el = $("#sec-" + focus); if (el) el.scrollIntoView({ block: "start" }); }
 }
 
 /* ───────────── stampa ───────────── */
